@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omprakash Gupta — Coder &amp; CS Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d0b;
+  --bg-soft:#0f1310;
+  --panel:#121613;
+  --line:rgba(237,237,230,0.09);
+  --line-strong:rgba(237,237,230,0.16);
+  --text:#edede6;
+  --muted:#8a9088;
+  --green:#5dff9e;
+  --green-dim:#2e7a52;
+  --gold:#f5c244;
+  --gold-dim:#8a6a24;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--green);color:#0a0d0b;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+nav, .page, footer, main{position:relative;z-index:2;}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 40px;
+  backdrop-filter:blur(12px);
+  background:rgba(10,13,11,0.72);
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:var(--font-mono);
+  font-size:14px;letter-spacing:0.02em;
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;background:none;border:none;color:var(--text);
+}
+.logo .dot{
+  width:9px;height:9px;border-radius:2px;
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  transform:rotate(45deg);
+  display:inline-block;
+}
+.nav-links{display:flex;gap:34px;font-size:14px;color:var(--muted);}
+.nav-links button{background:none;border:none;font-family:var(--font-body);font-size:14px;color:var(--muted);cursor:pointer;transition:color .2s;}
+.nav-links button:hover{color:var(--text);}
+.nav-links button.active{color:var(--green);}
+.nav-cta{
+  font-family:var(--font-mono);font-size:13px;
+  border:1px solid var(--line-strong);
+  padding:8px 16px;border-radius:6px;
+  transition:all .2s;background:none;color:var(--text);cursor:pointer;
+}
+.nav-cta:hover{border-color:var(--green);color:var(--green);}
+
+/* ---------- PAGES ---------- */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ---------- HERO ---------- */
+.hero{padding:180px 0 100px;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;color:var(--green);
+  letter-spacing:0.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--green);}
+h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(40px,6.4vw,74px);
+  line-height:1.04;
+  letter-spacing:-0.02em;
+  max-width:820px;
+}
+h1 .accent{
+  background:linear-gradient(100deg,var(--green) 10%,var(--gold) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-style:italic;
+}
+.hero-sub{
+  margin-top:26px;color:var(--muted);
+  font-size:17px;line-height:1.65;max-width:520px;
+}
+.hero-actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+.btn-primary{
+  font-family:var(--font-mono);font-size:13.5px;
+  background:var(--green);color:#0a0d0b;
+  padding:13px 26px;border-radius:7px;font-weight:500;
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:inline-block;border:none;cursor:pointer;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(93,255,158,0.18);}
+.btn-ghost{
+  font-family:var(--font-mono);font-size:13.5px;
+  border:1px solid var(--line-strong);
+  padding:13px 26px;border-radius:7px;
+  transition:all .18s;display:inline-block;background:none;cursor:pointer;color:var(--text);
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+/* signature cube */
+.cube-stage{
+  margin-top:70px;height:340px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1400px;
+}
+.cube{
+  width:150px;height:150px;position:relative;
+  transform-style:preserve-3d;
+  animation:spin 16s linear infinite;
+}
+@keyframes spin{
+  from{transform:rotateX(-24deg) rotateY(0deg);}
+  to{transform:rotateX(-24deg) rotateY(360deg);}
+}
+.face{
+  position:absolute;width:150px;height:150px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:30px;
+  border:1px solid rgba(237,237,230,0.14);
+}
+.face.op{color:#0a0d0b;letter-spacing:-0.01em;}
+.f1{background:linear-gradient(135deg,#5dff9e,#1e6b45);transform:rotateY(0deg) translateZ(75px);}
+.f2{background:linear-gradient(135deg,#3a8f60,#0a2e1c);transform:rotateY(90deg) translateZ(75px);}
+.f3{background:linear-gradient(135deg,#f5c244,#8a6a24);transform:rotateY(180deg) translateZ(75px);}
+.f4{background:linear-gradient(135deg,#d99f2b,#4a3510);transform:rotateY(-90deg) translateZ(75px);}
+.f5{background:linear-gradient(135deg,#8fffc4,#5dff9e);transform:rotateX(90deg) translateZ(75px);}
+.f6{background:linear-gradient(135deg,#2e7a52,#0a0d0b);transform:rotateX(-90deg) translateZ(75px);}
+
+.hero-tags{
+  display:flex;gap:10px 28px;flex-wrap:wrap;
+  margin-top:60px;padding-top:28px;border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:12.5px;color:var(--muted);
+}
+.hero-tags span{display:flex;align-items:center;gap:8px;}
+.hero-tags span::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%;}
+
+/* ---------- SECTION SHARED ---------- */
+section{padding:110px 0;border-top:1px solid var(--line);}
+.page-head{padding-top:170px;}
+.section-head{margin-bottom:56px;}
+.section-num{
+  font-family:var(--font-mono);font-size:12px;color:var(--gold);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;
+}
+h2{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.01em;
+}
+h2 .hl{color:var(--green);}
+.section-desc{color:var(--muted);font-size:15.5px;max-width:520px;margin-top:14px;line-height:1.6;}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;align-items:start;}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:18px;}
+.about-text strong{color:var(--text);font-weight:500;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.stat{background:var(--panel);padding:26px 22px;}
+.stat b{
+  font-family:var(--font-display);font-size:32px;font-weight:600;
+  background:linear-gradient(100deg,var(--green),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:block;
+}
+.stat span{font-size:12.5px;color:var(--muted);font-family:var(--font-mono);}
+
+/* ---------- SKILLS ---------- */
+.skills-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:0.9;}
+.skills-row .item{
+  font-family:var(--font-mono);font-size:14px;color:var(--muted);
+  padding:10px 6px;letter-spacing:0.02em;
+}
+
+/* ---------- FEATURE CARDS ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.card{background:var(--panel);padding:32px 28px;}
+.card .ic{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,rgba(93,255,158,0.16),rgba(245,194,68,0.10));
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.card .ic svg{width:17px;height:17px;stroke:var(--green);}
+.card h3{font-family:var(--font-display);font-size:17px;font-weight:600;margin-bottom:10px;}
+.card p{color:var(--muted);font-size:14px;line-height:1.65;}
+
+/* ---------- PROJECTS ---------- */
+.proj-list{display:flex;flex-direction:column;}
+.proj{
+  display:grid;grid-template-columns:70px 1.1fr 1.4fr 100px;gap:26px;
+  align-items:center;padding:26px 0;border-top:1px solid var(--line);
+  transition:padding-left .2s;
+}
+.proj:hover{padding-left:8px;}
+.proj:last-child{border-bottom:1px solid var(--line);}
+.proj-idx{font-family:var(--font-mono);color:var(--gold);font-size:13px;}
+.proj-name{font-family:var(--font-display);font-size:19px;font-weight:600;}
+.proj-desc{color:var(--muted);font-size:14px;line-height:1.6;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.proj-tags span{
+  font-family:var(--font-mono);font-size:11px;color:var(--green);
+  border:1px solid rgba(93,255,158,0.3);padding:4px 9px;border-radius:100px;
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--green),var(--gold));}
+.t-item{position:relative;padding-bottom:44px;}
+.t-item:last-child{padding-bottom:0;}
+.t-item::before{
+  content:'';position:absolute;left:-32px;top:4px;width:11px;height:11px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--green);
+}
+.t-year{font-family:var(--font-mono);font-size:12.5px;color:var(--gold);margin-bottom:6px;display:block;}
+.t-title{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:6px;}
+.t-desc{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:520px;}
+
+/* ---------- CTA ---------- */
+.cta-section{
+  text-align:center;padding:130px 0;
+  background:radial-gradient(ellipse at 50% 30%, rgba(93,255,158,0.06), transparent 60%);
+}
+.cta-section h2{font-size:clamp(30px,5vw,52px);}
+.cta-section .section-desc{margin-left:auto;margin-right:auto;}
+.cta-actions{display:flex;gap:14px;justify-content:center;margin-top:34px;}
+
+/* ---------- CONTACT FORM ---------- */
+.contact-form{max-width:520px;margin:0 auto;text-align:left;}
+.form-row{margin-bottom:20px;}
+.form-row label{
+  display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  margin-bottom:8px;letter-spacing:0.04em;text-transform:uppercase;
+}
+.form-row input, .form-row textarea{
+  width:100%;background:var(--panel);border:1px solid var(--line-strong);
+  border-radius:7px;padding:13px 15px;color:var(--text);font-family:var(--font-body);
+  font-size:14.5px;transition:border-color .2s;
+}
+.form-row input:focus, .form-row textarea:focus{outline:none;border-color:var(--green);}
+.form-row textarea{resize:vertical;min-height:110px;}
+.form-status{
+  margin-top:16px;font-family:var(--font-mono);font-size:13px;color:var(--green);
+  min-height:18px;
+}
+
+/* ---------- NEXT PAGE BUTTON ---------- */
+.page-next{
+  border-top:1px solid var(--line);
+  padding:56px 0;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+  cursor:pointer;background:none;width:100%;text-align:left;
+}
+.page-next .next-label{
+  font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;display:block;
+}
+.page-next .next-title{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--text);}
+.next-btn{
+  font-family:var(--font-mono);font-size:14px;
+  background:var(--green);color:#0a0d0b;font-weight:500;
+  padding:15px 30px;border-radius:8px;
+  display:flex;align-items:center;gap:10px;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.page-next:hover .next-btn{transform:translateY(-2px);box-shadow:0 10px 30px rgba(93,255,158,0.2);}
+.next-btn svg{width:16px;height:16px;stroke:#0a0d0b;transition:transform .18s;}
+.page-next:hover .next-btn svg{transform:translateX(4px);}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:50px 0 40px;}
+.foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.foot-links{display:flex;gap:26px;font-family:var(--font-mono);font-size:13px;color:var(--muted);}
+.foot-links a:hover{color:var(--green);}
+.foot-copy{font-family:var(--font-mono);font-size:12px;color:var(--muted);opacity:0.6;margin-top:26px;}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .card-grid{grid-template-columns:1fr;}
+  .proj{grid-template-columns:1fr;gap:8px;}
+  .proj-tags{justify-content:flex-start;}
+  .nav-links{display:none;}
+  nav{padding:18px 20px;}
+  .wrap{padding:0 22px;}
+  .hero{padding:140px 0 70px;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .page-next{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="logo" data-goto="home"><span class="dot"></span> OMPRAKASH</button>
+  <div class="nav-links">
+    <button data-goto="home">Home</button>
+    <button data-goto="about">About</button>
+    <button data-goto="work">Work</button>
+    <button data-goto="contact">Contact</button>
+  </div>
+  <button class="nav-cta" data-goto="contact">Say hello →</button>
+</nav>
+
+<main>
+
+  <!-- ================= HOME ================= -->
+  <div class="page active" id="page-home">
+    <header class="hero wrap">
+      <div class="eyebrow">Computer Science · Software Developer in the making</div>
+      <h1>I build software <br> and I <span class="accent">keep learning.</span></h1>
+      <p class="hero-sub">
+        I'm Omprakash Gupta — a Computer Science student at Sheth M.K. Degree College of Science
+        with a strong interest in technology, problem-solving, and software development. I enjoy
+        exploring web development, programming, data structures, and emerging technologies, and
+        I'm always looking for the next thing to build and learn.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" data-goto="work">View my work</button>
+        <button class="btn-ghost" data-goto="contact">Get in touch</button>
+      </div>
+
+      <div class="cube-stage">
+        <div class="cube">
+          <div class="face f1 op">OP</div>
+          <div class="face f2"></div>
+          <div class="face f3"></div>
+          <div class="face f4"></div>
+          <div class="face f5"></div>
+          <div class="face f6"></div>
+        </div>
+      </div>
+
+      <div class="hero-tags">
+        <span>Web development</span>
+        <span>Python programming</span>
+        <span>C++ &amp; DSA</span>
+        <span>Problem solving</span>
+        <span>Teamwork</span>
+      </div>
+    </header>
+
+    <button class="page-next wrap" data-goto="about">
+      <div>
+        <span class="next-label">Next page</span>
+        <span class="next-title">About Omprakash</span>
+      </div>
+      <span class="next-btn">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <div class="page" id="page-about">
+    <div class="wrap page-head reveal">
+      <div class="section-num">01 · About</div>
+      <h2>Curious, hands-on, <span class="hl">always building.</span></h2>
+    </div>
+
+    <section style="border-top:none;padding-top:40px;">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="about-text">
+              <p>I'm <strong>Omprakash Gupta</strong>, a Computer Science student at
+              <strong>Sheth M.K. Degree College of Science</strong>, with a strong interest in
+              technology, problem-solving, and software development. I enjoy exploring web
+              development, programming, data structures, and emerging technologies.</p>
+              <p>During my academic journey I've built hands-on experience with
+              <strong>Python, C++, JavaScript, HTML5, and CSS</strong>, working through academic
+              and personal projects that have strengthened my coding, logical thinking,
+              problem-solving, and teamwork skills. I'm continuously improving my technical
+              knowledge and looking forward to opportunities where I can learn, contribute, and
+              grow as a software developer.</p>
+            </div>
+          </div>
+          <div class="stat-grid reveal">
+            <div class="stat"><b>5</b><span>Core technical skills</span></div>
+            <div class="stat"><b>3</b><span>Languages: Python, C++, JS</span></div>
+            <div class="stat"><b>4</b><span>Project categories built</span></div>
+            <div class="stat"><b>∞</b><span>Always learning</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap reveal">
+        <div class="section-num">Comfortable with</div>
+        <div class="skills-row">
+          <span class="item">Python</span>
+          <span class="item">C++</span>
+          <span class="item">JavaScript</span>
+          <span class="item">HTML5</span>
+          <span class="item">CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-num">02 · Focus areas</div>
+          <h2>What I <span class="hl">work on</span></h2>
+          <p class="section-desc">The skills and habits I'm building day to day, across coursework,
+          personal projects, and late-night curiosity.</p>
+        </div>
+        <div class="card-grid reveal">
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <h3>Python — Programming &amp; problem solving</h3>
+            <p>Building Python-based projects to practice programming logic, problem-solving, data handling, and automation.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>C++ — Data structures &amp; algorithms</h3>
+            <p>Applying object-oriented programming, data structures, and algorithms through coursework and independent practice.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>JavaScript — Web development</h3>
+            <p>Building responsive, interactive front-end experiences and exploring the wider web ecosystem.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+            <h3>HTML5 &amp; CSS — Structure &amp; design</h3>
+            <p>Crafting clean, well-structured pages with attention to layout, styling, and user experience.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Teamwork &amp; collaboration</h3>
+            <p>Working with peers on academic and personal projects, sharing ideas, and learning from feedback.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
+            <h3>Continuous learning</h3>
+            <p>Constantly exploring new technologies and looking for opportunities to learn, contribute, and grow as a developer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-num">03 · Journey</div>
+          <h2>How I got <span class="hl">here</span></h2>
+        </div>
+        <div class="timeline reveal">
+          <div class="t-item">
+            <span class="t-year">Getting started</span>
+            <div class="t-title">Began exploring programming</div>
+            <div class="t-desc">Started learning Python and C++, building a foundation in programming logic and problem-solving.</div>
+          </div>
+          <div class="t-item">
+            <span class="t-year">Building skills</span>
+            <div class="t-title">Moved into web development</div>
+            <div class="t-desc">Picked up JavaScript, HTML5, and CSS to build responsive, user-friendly web pages with clean design and interactive functionality.</div>
+          </div>
+          <div class="t-item">
+            <span class="t-year">Applying it</span>
+            <div class="t-title">Academic &amp; personal projects</div>
+            <div class="t-desc">Worked on projects across web, Python, and C++ that strengthened my coding, logical thinking, and teamwork skills.</div>
+          </div>
+          <div class="t-item">
+            <span class="t-year">Now</span>
+            <div class="t-title">Studying, building, and looking ahead</div>
+            <div class="t-desc">Continuing my CS degree at Sheth M.K. Degree College of Science, expanding my knowledge, and looking for opportunities to learn, contribute, and grow as a software developer.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="page-next wrap" data-goto="work">
+      <div>
+        <span class="next-label">Next page</span>
+        <span class="next-title">Selected work</span>
+      </div>
+      <span class="next-btn">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <div class="page" id="page-work">
+    <div class="wrap page-head reveal">
+      <div class="section-num">04 · Selected work</div>
+      <h2>Things I've <span class="hl">worked on</span></h2>
+      <p class="section-desc">A look at the kind of work I do across web development, Python, and C++ — with more on the way.</p>
+    </div>
+
+    <section style="border-top:none;padding-top:40px;">
+      <div class="wrap">
+        <div class="proj-list reveal">
+          <div class="proj">
+            <div class="proj-idx">01</div>
+            <div class="proj-name">🌐 Web Development Projects</div>
+            <div class="proj-desc">Built responsive and user-friendly web pages using HTML5, CSS, and JavaScript, focusing on clean design and interactive functionality.</div>
+            <div class="proj-tags"><span>HTML5</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+          <div class="proj">
+            <div class="proj-idx">02</div>
+            <div class="proj-name">🐍 Python Projects</div>
+            <div class="proj-desc">Developed Python-based projects to practice programming logic, problem-solving, data handling, and automation.</div>
+            <div class="proj-tags"><span>Python</span></div>
+          </div>
+          <div class="proj">
+            <div class="proj-idx">03</div>
+            <div class="proj-name">💻 C++ Projects</div>
+            <div class="proj-desc">Created programming projects using C++, applying concepts such as object-oriented programming, data structures, and algorithms.</div>
+            <div class="proj-tags"><span>C++</span><span>DSA</span><span>OOP</span></div>
+          </div>
+          <div class="proj">
+            <div class="proj-idx">04</div>
+            <div class="proj-name">🚀 Future Projects</div>
+            <div class="proj-desc">Continuously working on new projects to expand my knowledge and gain practical experience in software development, web technologies, and emerging technologies.</div>
+            <div class="proj-tags"><span>In progress</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="page-next wrap" data-goto="contact">
+      <div>
+        <span class="next-label">Next page</span>
+        <span class="next-title">Get in touch</span>
+      </div>
+      <span class="next-btn">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="page" id="page-contact">
+    <section class="cta-section" style="border-top:none;padding-top:180px;">
+      <div class="wrap reveal">
+        <div class="section-num" style="justify-content:center;display:flex;">Let's talk</div>
+        <h2>Got a project, or a <span class="hl">problem to solve?</span></h2>
+        <p class="section-desc">I'm always up for learning something new or building something together. Reach out.</p>
+        <div class="cta-actions">
+          <a href="mailto:og585364@gmail.com" class="btn-primary">Email me</a>
+          <a href="tel:+918693049778" class="btn-ghost">Call me</a>
+          <a href="#" class="btn-ghost">Download résumé</a>
+        </div>
+        <p class="section-desc" style="margin-left:auto;margin-right:auto;margin-top:22px;font-family:var(--font-mono);font-size:13.5px;">
+          📞 +91 86930 49778 &nbsp;·&nbsp; ✉️ og585364@gmail.com
+        </p>
+      </div>
+    </section>
+
+    <section style="border-top:none;">
+      <div class="wrap reveal">
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required>
+          </div>
+          <div class="form-row">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;text-align:center;">Send message</button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </section>
+
+    <button class="page-next wrap" data-goto="home">
+      <div>
+        <span class="next-label">Back to start</span>
+        <span class="next-title">Home</span>
+      </div>
+      <span class="next-btn">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <button class="logo" data-goto="home"><span class="dot"></span> OMPRAKASH</button>
+      <div class="foot-links">
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:og585364@gmail.com">Email</a>
+        <a href="tel:+918693049778">Call</a>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Omprakash Gupta. Built with code and curiosity.</div>
+  </div>
+</footer>
+
+<script>
+// ---------- Page router (hash-based, single file) ----------
+const PAGES = ['home','about','work','contact'];
+
+function showPage(name){
+  if (!PAGES.includes(name)) name = 'home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links button[data-goto]').forEach(b=>{
+    b.classList.toggle('active', b.dataset.goto === name);
+  });
+  window.scrollTo({top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
+  refreshReveal();
+}
+
+document.querySelectorAll('[data-goto]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    const target = el.dataset.goto;
+    location.hash = target;
+  });
+});
+
+window.addEventListener('hashchange', ()=>{
+  showPage(location.hash.replace('#','') || 'home');
+});
+
+// initial load
+showPage(location.hash.replace('#','') || 'home');
+
+// ---------- Scroll reveal (re-run whenever a page becomes active) ----------
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+},{threshold:0.12});
+
+function refreshReveal(){
+  document.querySelectorAll('.page.active .reveal').forEach(el=>{
+    revealObserver.unobserve(el);
+    revealObserver.observe(el);
+  });
+}
+
+// ---------- Contact form (client-side only demo) ----------
+(function(){
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = form.querySelector('#name').value.trim();
+    if (!name){
+      status.textContent = 'Please enter your name.';
+      status.style.color = '#f5c244';
+      return;
+    }
+    status.textContent = `Thanks, ${name} — this form is a demo and isn't wired to send email yet. Reach me directly at og585364@gmail.com.`;
+    status.style.color = '#5dff9e';
+    form.reset();
+  });
+})();
+</script>
+
+</body>
+</html>
